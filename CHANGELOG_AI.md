@@ -5,6 +5,7 @@ Newest entries appear first. This file records meaningful work only. Dates and i
 ## Development Session - 2026-11-28 — V2 testimonial horizontal loop & process step alignment
 
 - Replaced the V2 in-place testimonial card swap with a looped horizontal sliding carousel (`v2-testimonial-viewport` + `v2-testimonial-track`) using cloned edge slides, seamless transition-end reset, pause-on-hover/focus, and `prefers-reduced-motion` support.
+- Switched V2 testimonial cards from fixed `height: 640px` / `440px` (`overflow: hidden`) to `height: auto` with `align-items: stretch` so longer quotes and author footers never clip on desktop or mobile.
 - Centered V2 `How do I work` step number circles above their labels using flex column alignment (`align-items: center`) and responsive spacing across mobile, tablet, and desktop.
 
 ## Development Session - 2026-11-28 — V2 mobile See More placement & ScrollTrigger layout sync

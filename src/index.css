@@ -163,7 +163,7 @@ body{min-width:0}
 .landing-v2 .v2-testimonial-viewport{max-width:1900px;margin:auto;overflow:hidden}
 .landing-v2 .v2-testimonial-track{display:flex;gap:32px;max-width:none;margin:0;overflow:visible;transform:translate3d(calc(-1 * var(--t-index,0) * (50% + 16px)),0,0);transition:transform .65s cubic-bezier(.22,1,.36,1);will-change:transform}
 .landing-v2 .v2-testimonial-track.is-instant{transition:none!important}
-.landing-v2 .v2-testimonial-track figure,.landing-v2 .v2-testimonial-track figure.active{flex:0 0 calc((100% - 32px) / 2);min-width:0;height:640px;min-height:640px;overflow:hidden}
+.landing-v2 .v2-testimonial-track figure,.landing-v2 .v2-testimonial-track figure.active{flex:0 0 calc((100% - 32px) / 2);min-width:0;height:auto;min-height:520px;gap:28px;overflow:visible}
 .landing-v2 .v2-testimonial-track figure.is-light{background:#f2f0e9;color:#171713}
 .landing-v2 .v2-testimonial-track figure.is-dark{background:#1a1a1a;color:#f2f0e9}
 .landing-v2 .v2-testimonial-track figure.is-light blockquote:before{color:#171713}
@@ -177,7 +177,7 @@ body{min-width:0}
 .landing-v2 .v2-testimonial-track figcaption small{display:block;margin-top:5px}
 @media(max-width:800px){
   .landing-v2 .v2-testimonial-track{gap:18px;transform:translate3d(calc(-1 * var(--t-index,0) * (100% + 18px)),0,0)}
-  .landing-v2 .v2-testimonial-track figure,.landing-v2 .v2-testimonial-track figure.active{flex:0 0 100%;height:440px;min-height:440px;display:flex!important}
+  .landing-v2 .v2-testimonial-track figure,.landing-v2 .v2-testimonial-track figure.active{flex:0 0 100%;height:auto;min-height:360px;gap:24px;display:flex!important}
 }
 @media(prefers-reduced-motion:reduce){.landing-v2 .v2-testimonial-track{transition:none!important}}
 /* Testimonial correction: photo-only avatars and reference typography */
@@ -188,7 +188,7 @@ body{min-width:0}
 /* Testimonial pagination matches the certificate layout */
 .landing-v2 .v2-testimonial-controls{max-width:1900px;margin:28px auto 0;justify-content:flex-start;gap:16px}.landing-v2 .v2-testimonial-controls button{width:48px;height:48px;background:#20201e;border:1px solid #555;border-radius:50%;color:#f2f0e9;font-size:20px}.landing-v2 .v2-testimonial-controls button:hover{background:#d1ff58;color:#171713}.landing-v2 .v2-testimonial-page{min-width:48px;text-align:center;color:#f2f0e9;font:12px monospace}
 /* Stable testimonial carousel height and spaced numbered pagination */
-.landing-v2 .v2-testimonial-track{height:640px;align-items:stretch}.landing-v2 .v2-testimonial-track figure,.landing-v2 .v2-testimonial-track figure.active{height:640px;min-height:640px;overflow:hidden}.landing-v2 .v2-testimonial-controls{display:flex;align-items:center;justify-content:flex-start;gap:24px;margin-top:32px}.landing-v2 .v2-testimonial-controls button{flex:0 0 48px}.landing-v2 .v2-testimonial-page{display:block;min-width:55px;text-align:center;color:#f2f0e9;font:13px monospace}@media(max-width:800px){.landing-v2 .v2-testimonial-track{height:440px}.landing-v2 .v2-testimonial-track figure,.landing-v2 .v2-testimonial-track figure.active{height:440px;min-height:440px}}
+.landing-v2 .v2-testimonial-track{height:auto;align-items:stretch}.landing-v2 .v2-testimonial-track figure,.landing-v2 .v2-testimonial-track figure.active{height:auto;min-height:520px;gap:28px;overflow:visible}.landing-v2 .v2-testimonial-controls{display:flex;align-items:center;justify-content:flex-start;gap:24px;margin-top:32px}.landing-v2 .v2-testimonial-controls button{flex:0 0 48px}.landing-v2 .v2-testimonial-page{display:block;min-width:55px;text-align:center;color:#f2f0e9;font:13px monospace}@media(max-width:800px){.landing-v2 .v2-testimonial-track{height:auto}.landing-v2 .v2-testimonial-track figure,.landing-v2 .v2-testimonial-track figure.active{height:auto;min-height:360px;gap:24px}}
 /* Consistent centered section separators */
 .landing-v2 .v2-about,.landing-v2 .v2-cert,.landing-v2 .v2-process,.landing-v2 .v2-experience,.landing-v2 .v2-testimonials,.landing-v2 .v2-faq{border-top:0;position:relative}.landing-v2 .v2-about:before,.landing-v2 .v2-cert:before,.landing-v2 .v2-process:before,.landing-v2 .v2-experience:before,.landing-v2 .v2-testimonials:before,.landing-v2 .v2-faq:before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100%,1900px);height:1px;background:#292927}.landing-v2 .v2-experience article{border-top:1px solid #292927}.landing-v2 .v2-faq details{border-top:1px solid #292927}
 /* Separator width correction: never span the viewport */
