@@ -2,6 +2,11 @@
 
 Newest entries appear first. This file records meaningful work only. Dates and implementation details are marked from available source/task evidence; no Git history is present in this project directory.
 
+## Development Session - 2026-11-28 — V2 testimonial horizontal loop & process step alignment
+
+- Replaced the V2 in-place testimonial card swap with a looped horizontal sliding carousel (`v2-testimonial-viewport` + `v2-testimonial-track`) using cloned edge slides, seamless transition-end reset, pause-on-hover/focus, and `prefers-reduced-motion` support.
+- Centered V2 `How do I work` step number circles above their labels using flex column alignment (`align-items: center`) and responsive spacing across mobile, tablet, and desktop.
+
 ## Development Session - 2026-11-28 — V2 mobile See More placement & ScrollTrigger layout sync
 
 - Moved the V2 `See More` link out of `<section className="v2-projects">` into a dedicated `.v2-see-more-wrap` container so it is never trapped inside the GSAP ScrollTrigger pinning context.
