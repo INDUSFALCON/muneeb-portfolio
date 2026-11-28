@@ -2,6 +2,15 @@
 
 Newest entries appear first. This file records meaningful work only. Dates and implementation details are marked from available source/task evidence; no Git history is present in this project directory.
 
+## Development Session - 2026-11-28 — V2 mobile See More placement & ScrollTrigger layout sync
+
+- Moved the V2 `See More` link out of `<section className="v2-projects">` into a dedicated `.v2-see-more-wrap` container so it is never trapped inside the GSAP ScrollTrigger pinning context.
+- Added `72px` bottom padding on `.v2-see-more-wrap` for clean separation above `06 / EXPERIENCE` and removed the mobile `300px` spacer hack.
+- Added `ResizeObserver` (rAF-debounced) and `ScrollTrigger.config({ ignoreMobileResize: true })` in `src/hooks/usePortfolioAnimation.js` so `ScrollTrigger.refresh()` recalculates pin positions when async Supabase content or images load.
+- Updated `src/App.jsx` animation dependency key to track `landingVariant`, `isProjectPage`, and the active V2 stack items.
+- Constrained mobile stacked card overflow (`overflow: hidden`, `clip-path: inset(-28px -16px 0 -16px)`) and thumbnail height (`clamp(200px, 32svh, 280px)`) in `src/index.css`.
+- Verified with `node node_modules\vite\bin\vite.js build` (passes; 104 modules transformed, existing bundle-size warning only).
+
 ## Development Session - 2026-11-23 — V2 mobile selected-project thumbnail sizing
 
 - Increased the vertical thumbnail area in stacked V2 selected-project cards on viewports up to 800px.
