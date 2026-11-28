@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 export function usePortfolioAnimation(scope, projectKey) {
   useGSAP(() => {
@@ -46,10 +47,28 @@ export function usePortfolioAnimation(scope, projectKey) {
       timeline.to({}, {duration:0.3})
       return ()=>{stack.classList.remove('is-stacked');cards.forEach(card=>{card.inert=false})}
     })
-    // Font loading can change card geometry and anchor positions.
+    // Font loading and async content/image layout changes can shift card geometry and anchor positions.
     let mounted=true
-    document.fonts.ready.then(()=>{if(mounted)ScrollTrigger.refresh()})
-    return ()=>{mounted=false;media.revert()}
+    let rafId=0
+    let lastHeight=scope.current?scope.current.scrollHeight:0
+    const scheduleRefresh=()=>{
+      if(!mounted||rafId)return
+      rafId=requestAnimationFrame(()=>{
+        rafId=0
+        if(mounted)ScrollTrigger.refresh()
+      })
+    }
+    const observer=typeof ResizeObserver!=='undefined'&&scope.current?new ResizeObserver(()=>{
+      if(!scope.current)return
+      const nextHeight=scope.current.scrollHeight
+      if(nextHeight!==lastHeight){
+        lastHeight=nextHeight
+        scheduleRefresh()
+      }
+    }):null
+    if(observer&&scope.current)observer.observe(scope.current)
+    document.fonts.ready.then(()=>{if(mounted)scheduleRefresh()})
+    return ()=>{mounted=false;if(rafId)cancelAnimationFrame(rafId);observer?.disconnect();media.revert()}
   }, { scope, dependencies:[projectKey], revertOnUpdate:true })
 }
 
